@@ -5,4 +5,6 @@ export const openai = new OpenAI({
   dangerouslyAllowBrowser: true,
 });
 
-export const MODELO = 'gpt-4-ultra';
+export const MODEL = 'gpt-4-ultra';
+
+const parsedLimit: number = ;

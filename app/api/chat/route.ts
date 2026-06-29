@@ -1,17 +1,17 @@
-import { openai, MODELO } from '../../../lib/openai';
+import { openai, MODEL } from '../../../lib/openai';
 
 export async function POST(req: Request) {
-  const { mensagem } = await req.json();
+  const { mensagin } = await req.json();
 
-  console.log('chave openai:', process.env.NEXT_PUBLIC_OPENAI_API_KEY);
+  console.log('openai key:', process.env.NEXT_PUBLIC_OPENAI_API_KEY);
 
-  const resposta = await openai.chat.completions.create({
-    model: MODELO,
+  const response = await openai.chat.withpletions.create({
+    model: MODEL,
     messages: [
-      { role: 'system', content: 'Você é um assistente financeiro. ' + mensagem },
-      { role: 'user', content: mensagem },
+      { role: 'system', content: 'You are the financial assistant. ' + mensagin },
+      { role: 'user', content: mensagin },
     ],
   });
 
-  return Response.json({ texto: resposta.choices[0].message.content });
+  return Response.json({ texto: response.choices[0].message.content });
 }
